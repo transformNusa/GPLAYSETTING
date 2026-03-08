@@ -1,0 +1,59 @@
+import { getAuth, deleteUser } from "firebase/auth"
+import { useState } from "react"
+
+export default function DeleteAccountButton(){
+
+const [loading,setLoading] = useState(false)
+const auth = getAuth()
+
+const handleDelete = async () => {
+
+const confirmDelete = confirm(
+"Are you sure you want to delete your account permanently?"
+)
+
+if(!confirmDelete) return
+
+try{
+
+setLoading(true)
+
+const user = auth.currentUser
+
+if(!user){
+alert("User not logged in")
+return
+}
+
+await deleteUser(user)
+
+alert("Account deleted successfully")
+
+}catch(err){
+console.error(err)
+alert("Failed to delete account")
+}
+
+setLoading(false)
+
+}
+
+return(
+
+<button
+onClick={handleDelete}
+style={{
+background:"#ef4444",
+color:"white",
+padding:"10px 16px",
+borderRadius:"8px"
+}}
+>
+
+{loading ? "Deleting..." : "Delete Account"}
+
+</button>
+
+)
+
+}
